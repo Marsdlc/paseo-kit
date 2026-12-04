@@ -12,7 +12,7 @@ A Chinese [Paseo](https://paseo.sh) plugin repository containing `ccusage-stats`
 | ID | Name | What it does |
 | --- | --- | --- |
 | [`ccusage-stats`](plugins/ccusage-stats) | Token 用量统计 | Terminal-style Chinese token usage and estimated cost dashboard for coding agents via [ccusage](https://github.com/ccusage/ccusage): today's total, day/week/month breakdown by agent with brand colors, and per-session composer pill & detail panel. |
-| [`macos-ghostty-theme`](plugins/macos-ghostty-theme) | macOS / Ghostty 主题 | Pairs macOS light palette (white canvas, grouped sidebar, Apple blue accent) with Ghostty dark palette (slate-blue dark), with light, dark, and system-following options. |
+| [`macos-ghostty-theme`](plugins/macos-ghostty-theme) | macOS / Ghostty 主题 | Adds a single system-following theme (`macOS·Ghostty`) that uses the macOS light palette (white canvas, grouped sidebar, Apple blue accent) in light mode and the built-in Ghostty dark palette in dark mode. |
 
 ### ccusage-stats highlights
 

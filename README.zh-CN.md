@@ -22,10 +22,10 @@
 
 ## macos-ghostty-theme 功能
 
-- **macOS 亮色**：纯白画布 `#ffffff`、浅灰卡片 `#f5f5f7`、分组侧边栏 `#f2f2f7`、苹果系统蓝强调色 `#0071e3`。
-- **Ghostty 暗色**：沿用 Paseo 内置 Ghostty 深蓝灰暗色调 `#282c34`、更深一档的侧边栏 `#21252d`、强调色 `#3570e0`。
-- **macOS / Ghostty 跟随系统**：随系统浅色 / 深色模式自动在 macOS 亮色与 Ghostty 暗色之间切换。
-- 纯客户端主题，无后台进程，要求 Paseo **0.16.0** 及以上。安装后在 **Settings → Appearance** 中选择。
+- **单主题自动跟随系统（`macOS·Ghostty`）**：不向外观页额外堆叠重复卡片，只注册 1 个随系统浅色 / 深色自动切换的主题。
+- **浅色模式（macOS）**：纯白画布 `#ffffff`、浅灰卡片 `#f5f5f7`、分组侧边栏 `#f2f2f7`、苹果系统蓝强调色 `#0071e3`。
+- **深色模式（Ghostty）**：沿用 Paseo 内置 Ghostty 深蓝灰暗色调 `#282c34`、更深一档的侧边栏 `#21252d`、强调色 `#3570e0`。
+- 纯客户端主题，无后台进程，要求 Paseo **0.16.0** 及以上。安装后在 **Settings → Appearance** 中选择 **`macOS·Ghostty`** 即可。
 
 ## 环境要求（ccusage-stats）
 

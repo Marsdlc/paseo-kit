@@ -6,13 +6,12 @@ import { ghosttyDark, macosLight } from "./client/palettes";
 /**
  * Paseo lets only one contributed theme be active, and a theme has a fixed
  * appearance. To follow the system like Paseo's built-in "System" option,
- * "macOS / Ghostty 跟随系统" keeps one stable theme id and re-registers itself
- * with the macOS light or Ghostty dark palette whenever the OS color scheme
- * changes. The app looks the selected theme up by id, so the selection
- * survives the swap.
+ * "macOS·Ghostty" keeps one stable theme id and re-registers itself with the
+ * macOS light or Ghostty dark palette whenever the OS color scheme changes.
+ * The app looks the selected theme up by id, so the selection survives the swap.
  */
 const AUTO_ID = "macos-ghostty-auto";
-const AUTO_NAME = "macOS / Ghostty 跟随系统";
+const AUTO_NAME = "macOS·Ghostty";
 
 type Scheme = "light" | "dark" | null;
 
@@ -38,9 +37,6 @@ function isThenable(value: unknown): value is PromiseLike<unknown> {
 }
 
 export default function contribute(client: PluginClientContext) {
-  const removeLight = client.addTheme(macosLight);
-  const removeDark = client.addTheme(ghosttyDark);
-
   let disposed = false;
   let current: "light" | "dark" | null = null;
   let desiredScheme: Scheme = readOsScheme();
@@ -128,7 +124,5 @@ export default function contribute(client: PluginClientContext) {
     removeAuto = null;
     current = null;
     if (activeAuto) await activeAuto();
-    await removeLight();
-    await removeDark();
   };
 }

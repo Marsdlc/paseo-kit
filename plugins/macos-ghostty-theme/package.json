@@ -1,8 +1,8 @@
 {
   "name": "macos-ghostty-theme",
   "private": true,
-  "version": "1.0.0",
-  "description": "亮色使用 macOS 浅色配色、暗色使用 Ghostty 深色配色，提供亮色、暗色与跟随系统三种外观",
+  "version": "1.0.1",
+  "description": "随系统浅色/深色自动切换的自定义主题：浅色使用 macOS 配色，深色使用 Ghostty 配色",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
