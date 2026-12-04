@@ -1,0 +1,8 @@
+{
+  "id": "macos-ghostty-theme",
+  "name": "macOS / Ghostty 主题",
+  "description": "亮色使用 macOS 浅色配色、暗色使用 Ghostty 深色配色，提供亮色、暗色与跟随系统三种外观",
+  "requirements": {
+    "paseo": ">=0.16.0"
+  }
+}

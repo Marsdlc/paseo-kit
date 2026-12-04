@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        plugin: [ccusage-stats, claude-theme]
+        plugin: [ccusage-stats, macos-ghostty-theme]
     defaults:
       run:
         working-directory: plugins/${{ matrix.plugin }}

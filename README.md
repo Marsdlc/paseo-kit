@@ -5,14 +5,14 @@
 
 [简体中文](README.zh-CN.md) | English
 
-A Chinese [Paseo](https://paseo.sh) plugin repository containing `ccusage-stats` and `claude-theme`.
+A Chinese [Paseo](https://paseo.sh) plugin repository containing `ccusage-stats` and `macos-ghostty-theme`.
 
 ## Plugins
 
 | ID | Name | What it does |
 | --- | --- | --- |
 | [`ccusage-stats`](plugins/ccusage-stats) | Token 用量统计 | Terminal-style Chinese token usage and estimated cost dashboard for coding agents via [ccusage](https://github.com/ccusage/ccusage): today's total, day/week/month breakdown by agent with brand colors, and per-session composer pill & detail panel. |
-| [`claude-theme`](plugins/claude-theme) | Claude 主题 | Themes inspired by the Claude desktop app: Claude 亮色 (warm paper-toned light), Claude 暗色 (cool dark gray), and Claude 跟随系统, which follows the system light/dark mode. |
+| [`macos-ghostty-theme`](plugins/macos-ghostty-theme) | macOS / Ghostty 主题 | Pairs macOS light palette (white canvas, grouped sidebar, Apple blue accent) with Ghostty dark palette (slate-blue dark), with light, dark, and system-following options. |
 
 ### ccusage-stats highlights
 
@@ -29,17 +29,17 @@ A Chinese [Paseo](https://paseo.sh) plugin repository containing `ccusage-stats`
 
 ```bash
 paseo plugin install github:Marsdlc/paseo-kit:plugins/ccusage-stats
-paseo plugin install github:Marsdlc/paseo-kit:plugins/claude-theme
+paseo plugin install github:Marsdlc/paseo-kit:plugins/macos-ghostty-theme
 ```
 
 Update later with:
 
 ```bash
 paseo plugin update ccusage-stats
-paseo plugin update claude-theme
+paseo plugin update macos-ghostty-theme
 ```
 
-After installing `claude-theme`, pick a theme in **Settings → Appearance**.
+After installing `macos-ghostty-theme`, pick a theme in **Settings → Appearance**.
 
 ### From a local clone
 
@@ -48,7 +48,7 @@ git clone https://github.com/Marsdlc/paseo-kit.git
 cd paseo-kit
 npm run install:all
 paseo plugin install "$PWD/plugins/ccusage-stats"
-paseo plugin install "$PWD/plugins/claude-theme"
+paseo plugin install "$PWD/plugins/macos-ghostty-theme"
 paseo plugin ls
 ```
 
@@ -56,7 +56,7 @@ paseo plugin ls
 
 ```bash
 npm run typecheck
-paseo plugin reload ccusage-stats   # or claude-theme
+paseo plugin reload ccusage-stats   # or macos-ghostty-theme
 paseo plugin ls
 paseo plugin logs ccusage-stats
 ```

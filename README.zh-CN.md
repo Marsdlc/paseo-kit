@@ -4,7 +4,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-面向 [Paseo](https://paseo.sh) 的汉化插件仓库，包含 [`ccusage-stats`](plugins/ccusage-stats)（Token 用量统计）与 [`claude-theme`](plugins/claude-theme)（Claude 主题）。
+面向 [Paseo](https://paseo.sh) 的汉化插件仓库，包含 [`ccusage-stats`](plugins/ccusage-stats)（Token 用量统计）与 [`macos-ghostty-theme`](plugins/macos-ghostty-theme)（macOS / Ghostty 主题）。
 
 ## ccusage-stats 功能
 
@@ -20,11 +20,11 @@
   - Gemini CLI：`#8E75FF`（蓝紫）
 - **完全离线统计**：内置 `ccusage`（`20.1.2`）直接读取本机日志并按内置 API 标价估算，不向外发送任何数据。
 
-## claude-theme 功能
+## macos-ghostty-theme 功能
 
-- **Claude 亮色**：象牙白画布 `#FAF9F5`、纯白卡片、浅沙色侧边栏、陶土橙强调色 `#C96442`。
-- **Claude 暗色**：微微偏蓝的冷调深灰 `#26282C`、更深一档的侧边栏、陶土橙强调色 `#E08A6A`。
-- **Claude 跟随系统**：随系统浅色 / 深色模式自动切换上述两套配色。
+- **macOS 亮色**：纯白画布 `#ffffff`、浅灰卡片 `#f5f5f7`、分组侧边栏 `#f2f2f7`、苹果系统蓝强调色 `#0071e3`。
+- **Ghostty 暗色**：沿用 Paseo 内置 Ghostty 深蓝灰暗色调 `#282c34`、更深一档的侧边栏 `#21252d`、强调色 `#3570e0`。
+- **macOS / Ghostty 跟随系统**：随系统浅色 / 深色模式自动在 macOS 亮色与 Ghostty 暗色之间切换。
 - 纯客户端主题，无后台进程，要求 Paseo **0.16.0** 及以上。安装后在 **Settings → Appearance** 中选择。
 
 ## 环境要求（ccusage-stats）
@@ -39,14 +39,14 @@
 
 ```bash
 paseo plugin install github:Marsdlc/paseo-kit:plugins/ccusage-stats
-paseo plugin install github:Marsdlc/paseo-kit:plugins/claude-theme
+paseo plugin install github:Marsdlc/paseo-kit:plugins/macos-ghostty-theme
 ```
 
 后续更新：
 
 ```bash
 paseo plugin update ccusage-stats
-paseo plugin update claude-theme
+paseo plugin update macos-ghostty-theme
 ```
 
 ### 从本地克隆安装
@@ -56,7 +56,7 @@ git clone https://github.com/Marsdlc/paseo-kit.git
 cd paseo-kit
 npm run install:all
 paseo plugin install "$PWD/plugins/ccusage-stats"
-paseo plugin install "$PWD/plugins/claude-theme"
+paseo plugin install "$PWD/plugins/macos-ghostty-theme"
 paseo plugin ls
 ```
 
@@ -64,7 +64,7 @@ paseo plugin ls
 
 ```bash
 npm run typecheck
-paseo plugin reload ccusage-stats   # 或 claude-theme
+paseo plugin reload ccusage-stats   # 或 macos-ghostty-theme
 paseo plugin ls
 paseo plugin logs ccusage-stats
 ```
