@@ -8,10 +8,10 @@
 
 ## 会话匹配方式
 
-插件依据 Paseo 记录的 provider 会话 ID（Claude Code 会话 UUID、Codex rollout 线程 ID 等）精准匹配单次会话；对 Claude Code 恢复或分叉产生的历史会话链会自动回溯汇总，并将子任务 Agent 与 Paseo 子 Agent 区分统计，避免重复计算。
+插件依据 Paseo 记录的 provider 会话 ID（Claude Code 会话 UUID、Codex rollout 线程 ID、Antigravity 对话 ID 等）精准匹配单次会话；对 Claude Code 恢复或分叉产生的历史会话链会自动回溯汇总，并将子任务 Agent 与 Paseo 子 Agent 区分统计，避免重复计算。
 
 ## 刷新与限制
 
 守护进程统一运行一次 ccusage 并将结果缓存 1 分钟；当 Agent 完成一轮对话且近期有人查看过统计时，会在数秒后后台刷新。ccusage 二进制随插件一起安装（覆盖 macOS、Linux、Windows 的 x64 与 arm64），要求 Paseo 0.11.1 及以上。
 
-所有数据均从本机日志离线读取；最近会话的输出速度由 Claude Code / Codex 日志中每次请求的时间戳计算（含首字延迟）。费用按 ccusage 内置的 API 标价表估算，不向外发送任何数据。
+所有数据均从本机日志离线读取；最近会话的输出速度由 Claude Code / Codex 日志中每次请求的时间戳、以及 Antigravity 对话库中记录的每次请求耗时计算（含首字延迟，Antigravity 计入思考 Token）。费用按 ccusage 内置的 API 标价表估算，不向外发送任何数据。

@@ -13,6 +13,7 @@ import {
 import type { AgentStore } from "./agent-store";
 import type { ClaudeLogs } from "./claude-logs";
 import type { ReportCache } from "./report";
+import { providerSessionKey } from "./session-handle";
 import type { SubagentPricer } from "./subagents";
 
 type PaseoApi = PluginHandlerContext["paseo"];
@@ -32,7 +33,8 @@ interface CachedSessionId {
 /**
  * Paseo agents carry their provider's session handle: a Claude Code session UUID, which is
  * ccusage's session key, or a Codex thread id, which ends ccusage's rollout file name
- * (`rollout-<time>-<thread id>`, sometimes under a `YYYY/MM/DD/` path).
+ * (`rollout-<time>-<thread id>`, sometimes under a `YYYY/MM/DD/` path), or a plugin provider's
+ * envelope around its id (Antigravity's conversation id is ccusage's session key).
  */
 export function sessionKeyMatches(ccusageId: string, providerSessionId: string): boolean {
   if (ccusageId === providerSessionId) return true;
@@ -78,7 +80,7 @@ export function createSessionMatcher(
     const result = await paseo.agents.ref(agentId).refresh();
     // Read only the id: the persistence record also carries launch config with credentials.
     const persistence = result?.agent.persistence;
-    const sessionId = persistence?.nativeHandle || persistence?.sessionId || null;
+    const sessionId = providerSessionKey(persistence?.nativeHandle || persistence?.sessionId || null);
     sessionIds.set(agentId, { sessionId, at: Date.now() });
     return sessionId;
   }

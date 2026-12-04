@@ -1,6 +1,7 @@
 import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { providerSessionKey } from "./session-handle";
 
 // Paseo's agent list drops an agent once the project of its workspace is removed, even with
 // `includeArchived` (the daemon cannot place it, so the entry is skipped). Children started in a
@@ -52,7 +53,9 @@ function toStoredAgent(record: unknown): StoredAgent | null {
     title: str(raw.title),
     provider: str(raw.provider) ?? "unknown",
     archived: Boolean(raw.archivedAt),
-    sessionId: str(raw.persistence?.nativeHandle) ?? str(raw.persistence?.sessionId),
+    sessionId: providerSessionKey(
+      str(raw.persistence?.nativeHandle) ?? str(raw.persistence?.sessionId),
+    ),
   };
 }
 

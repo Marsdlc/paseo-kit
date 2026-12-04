@@ -3,12 +3,14 @@ import os from "node:os";
 import path from "node:path";
 import { createInterface } from "node:readline";
 import type { SessionUsage } from "../shared/usage";
+import { antigravityFile, antigravityFiles, readGenerations } from "./antigravity";
 import type { ClaudeLogs } from "./claude-logs";
 
 // ccusage records no durations, so output speed comes from the logs' own timestamps. For every model
 // request: output tokens over the time from the request being sent (the last user, tool result or
 // request row before it) to its last response row. That includes time to first token, the speed the
 // user waits through. A session's speed is its output tokens over the summed request time.
+// Antigravity records each request's time to first token and streaming time itself.
 
 // A gap this long means a missing start row, not a slow request.
 const MAX_REQUEST_MS = 15 * 60_000;
@@ -148,6 +150,18 @@ async function codexThroughput(file: string): Promise<Throughput> {
   return hasRecords ? records : counts;
 }
 
+/** Generated tokens, thinking included, over each request's time to first token plus streaming. */
+async function antigravityThroughput(file: string): Promise<Throughput> {
+  let total = NONE;
+  for (const generation of readGenerations(file)) {
+    if (generation.outputTokens <= 0) continue;
+    const { durationMs } = generation;
+    if (durationMs <= 0 || durationMs > MAX_REQUEST_MS) continue;
+    total = add(total, { outputTokens: generation.outputTokens, durationMs });
+  }
+  return total;
+}
+
 function codexHome(): string {
   return process.env.CODEX_HOME || path.join(os.homedir(), ".codex");
 }
@@ -174,15 +188,28 @@ interface Cached {
 export function createThroughputReader(logs: ClaudeLogs) {
   const cache = new Map<string, Cached>();
 
-  /** A log is only reread when its size or mtime changed. */
-  async function read(file: string, parse: (file: string) => Promise<Throughput>) {
-    const stat = await fs.stat(file).catch(() => null);
-    if (!stat) return NONE;
+  /**
+   * A log is only reread when its size or mtime changed; `watched` are the files that change with
+   * it. A failed read is not cached, so a database that was busy is tried again next time.
+   */
+  async function read(
+    file: string,
+    parse: (file: string) => Promise<Throughput>,
+    watched: string[] = [file],
+  ) {
+    const stats = await Promise.all(watched.map((entry) => fs.stat(entry).catch(() => null)));
+    if (!stats[0]) return NONE;
+    const size = stats.reduce((sum, stat) => sum + (stat?.size ?? 0), 0);
+    const mtimeMs = Math.max(...stats.map((stat) => stat?.mtimeMs ?? 0));
     const cached = cache.get(file);
-    if (cached && cached.size === stat.size && cached.mtimeMs === stat.mtimeMs) return cached.result;
-    const result = await parse(file).catch(() => NONE);
-    cache.set(file, { size: stat.size, mtimeMs: stat.mtimeMs, result });
-    return result;
+    if (cached && cached.size === size && cached.mtimeMs === mtimeMs) return cached.result;
+    try {
+      const result = await parse(file);
+      cache.set(file, { size, mtimeMs, result });
+      return result;
+    } catch {
+      return NONE;
+    }
   }
 
   async function sessionThroughput(session: SessionUsage): Promise<Throughput> {
@@ -198,6 +225,10 @@ export function createThroughputReader(logs: ClaudeLogs) {
     if (session.agent === "codex") {
       const file = await codexFile(session.id);
       return file ? read(file, codexThroughput) : NONE;
+    }
+    if (session.agent === "antigravity") {
+      const file = await antigravityFile(session.id);
+      return file ? read(file, antigravityThroughput, antigravityFiles(file)) : NONE;
     }
     return NONE;
   }
